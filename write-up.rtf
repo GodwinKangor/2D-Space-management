@@ -1,0 +1,29 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2709
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;\f1\fnil\fcharset0 Monaco;}
+{\colortbl;\red255\green255\blue255;\red42\green49\blue64;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c21569\c25490\c31765;\cssrgb\c0\c0\c0;}
+\margl1440\margr1440\vieww29200\viewh16380\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs32 \cf2 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 @ Ahmed Elmi \
+@ Godwin Kangor \
+\
+Write-up for DotTree GUI test case: \
+\
+In 
+\f1\fs21 \cf0 \strokec3 test2()
+\f0\fs32 \cf2 \strokec2  of our DotTreeGUI, we're checking how well the PointQuadtree can find points within a specific area. We start by creating a tree with a root point at (300,400) and then add three points: one close to the root at (310,410) and two others further away. The first test looks around the root point with a small circle to see if it can find the nearby point. We expect it to find the root and the nearby point, but not the distant ones. The second test uses a larger circle in a different area where there aren't any points. Even though it shouldn't find any points here, due to how the tree checks areas, it still ends up detecting three points. If everything goes right, 
+\f1\fs21 \cf0 \strokec3 test2()
+\f0\fs32 \cf2 \strokec2  should confirm that our tree can identify points that are close together and also handle situations where points are not near the search area. This helps us make sure that our PointQuadtree is working correctly for things like figuring out if points are colliding or just close to each other.\
+\
+Write up for Collision test case: \
+\
+A collision is detected if two points are within twice their radius of each other (considering each point has the same radius). The method findColliders() is responsible for detecting such\
+collisions. Two points whose distance between their centers is less than twice their radius (overlapping). These points should be detected as colliding. Secondly, two points are located\
+such that their edges are just touching. This means the distance between their centers is exactly twice the point radius (point r). They should also be detected as colliding. Also, more than two\
+points are all within a twice-point radius (point) of each other. This tests the capability of the system to handle multiple collisions at once.\
+\
+For non-collisions, two or more points where the distance between any two points is greater than twice the point radius (point. r). These should not be detected as colliding. Finally, initially\
+colliding points move away from each other such that the distance between their centers becomes greater than twice the point radius (point.r). This tests if the system can update and correctly identify that a collision no longer exists.}
